@@ -6,3 +6,6 @@ function getComputerChoice(){
     return choices[Math.random() * 3]
 }
 
+function getHumanChoice(){
+    return prompt("Enter a choice 'rock','paper','scissors'").toLowerCase()
+}
