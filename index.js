@@ -17,11 +17,24 @@ function playRound(){
 
     if (choices.includes(humanChoice)){
         if (humanChoice == computerChoice){
-            return 0
+            return undefined
         }
         else if (humanChoice == "rock" && computerChoice == "paper" || humanChoice == "paper" && computerChoice == "scissors" || humanChoice == "scissors" && computerChoice == "rock"){
             return -1
         }
         return 1
+    }
+}
+
+
+function playGame(){
+    let humanScore = 0
+    let computerScore = 0
+
+    for (let i = 0; i<5; i++){
+        let result = playRound()
+        if (result != undefined){
+            result == 1 ? humanScore++ : computerScore++
+        }
     }
 }
