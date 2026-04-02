@@ -7,7 +7,7 @@ function getComputerChoice(){
 }
 
 function getHumanChoice(){
-    return prompt("Enter a choice 'rock','paper','scissors'").toLowerCase()
+    return (prompt("Enter a choice 'rock','paper','scissors'")).toLowerCase()
 }
 
 
