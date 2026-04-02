@@ -17,11 +17,14 @@ function playRound(){
 
     if (choices.includes(humanChoice)){
         if (humanChoice == computerChoice){
+            alert("Draw")
             return undefined
         }
         else if (humanChoice == "rock" && computerChoice == "paper" || humanChoice == "paper" && computerChoice == "scissors" || humanChoice == "scissors" && computerChoice == "rock"){
+            alert("Computer won this round")
             return -1
         }
+        alert("You Won This Round")
         return 1
     }
 }
@@ -37,4 +40,18 @@ function playGame(){
             result == 1 ? humanScore++ : computerScore++
         }
     }
+
+    if (humanScore > computerScore){
+        alert("You Won")
+    }
+    else if(computerScore > humanScore){
+        alert("Computer Won")
+    }
+    else{
+        alert("It Was a Tie....")
+    }
+
+    alert("Reload to restart")
 }
+
+playGame()
