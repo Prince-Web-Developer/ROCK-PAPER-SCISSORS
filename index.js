@@ -3,7 +3,7 @@ let choices = ["rock","paper","scissors"]
 // could have used if/else but this is much shorter and easier
 
 function getComputerChoice(){
-    return choices[Math.random() * 3]
+    return choices[Math.floor(Math.random() * 3)]
 }
 
 function getHumanChoice(){
@@ -13,7 +13,9 @@ function getHumanChoice(){
 
 function playRound(){
     let humanChoice = getHumanChoice()
+    console.log(humanChoice);
     let computerChoice = getComputerChoice()
+    console.log(computerChoice);
 
     if (choices.includes(humanChoice)){
         if (humanChoice == computerChoice){
