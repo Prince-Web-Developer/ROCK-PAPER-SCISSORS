@@ -23,10 +23,10 @@ function playRound(){
             return undefined
         }
         else if (humanChoice == "rock" && computerChoice == "paper" || humanChoice == "paper" && computerChoice == "scissors" || humanChoice == "scissors" && computerChoice == "rock"){
-            alert("Computer won this round")
+            alert(`Computer won this round as computer choosed ${computerChoice}`)
             return -1
         }
-        alert("You Won This Round")
+        alert(`You Won This Round as computer choosed ${computerChoice}`)
         return 1
     }
 }
@@ -43,6 +43,7 @@ function playGame(){
         }
     }
 
+    alert(`Score : ${humanScore},${computerScore}`)
     if (humanScore > computerScore){
         alert("You Won")
     }
