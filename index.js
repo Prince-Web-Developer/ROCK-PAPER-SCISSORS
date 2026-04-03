@@ -13,9 +13,7 @@ function getHumanChoice(){
 
 function playRound(){
     let humanChoice = getHumanChoice()
-    console.log(humanChoice);
     let computerChoice = getComputerChoice()
-    console.log(computerChoice);
 
     if (choices.includes(humanChoice)){
         if (humanChoice == computerChoice){
