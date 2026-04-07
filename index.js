@@ -55,4 +55,22 @@ function playGame(){
     alert("Reload to restart")
 }
 
-playGame()
+// playGame()
+
+document.querySelector(".audio-tag-container").addEventListener("click",(e)=>{
+    const soundButton = e.target
+    const soundButtonState = soundButton.dataset.state;
+
+    const audioElement = document.querySelector("#bgMusic")
+
+    if (soundButtonState == "mute"){
+        soundButton.dataset.state = "sound"
+        soundButton.classList.add("sound")
+        audioElement.play()
+    }
+    else{
+        soundButton.dataset.state = "mute"
+        soundButton.classList.remove("sound")
+        audioElement.pause()
+    }
+})
