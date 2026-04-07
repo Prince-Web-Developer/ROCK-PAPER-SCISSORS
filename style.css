@@ -14,6 +14,13 @@ body{
     gap: 50px;
 }
 
+.startInterface{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #play{
     all: unset;
     cursor: pointer;
@@ -48,8 +55,15 @@ img{
     margin-top: 30px;
 }
 
+.container-audio{
+    margin: 20px 0px;
+    display: flex;
+    width: 100vw;
+    padding: 0px 40px;
+    justify-content: flex-end;
+}
+
 .audio-tag-container{
-    position: absolute;
     border: 2px solid white;
     width: 40px;
     height: 40px;
@@ -61,8 +75,6 @@ img{
     background-size: contain;
     background-repeat: no-repeat;
     border-radius: 50%;
-    top: 30px;
-    right: 40px;
 }
 
 .audio-tag-container:hover{
