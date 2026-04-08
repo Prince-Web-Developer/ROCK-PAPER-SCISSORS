@@ -1,1 +1,1 @@
-Classic rock-paper-scissors game in console
+Classic rock-paper-scissors game
