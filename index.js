@@ -1,76 +1,169 @@
-let choices = ["rock","paper","scissors"]
+let choices = ["Rock", "Paper", "Scissors"]
+
+
+let round = 1
+let humanScore = 0
+let computerScore = 0
 
 // could have used if/else but this is much shorter and easier
 
-function getComputerChoice(){
-    return choices[Math.floor(Math.random() * 3)]
+function getComputerChoice() {
+    let computerChoice = choices[Math.floor(Math.random() * 3)]
+    return computerChoice
 }
 
-function getHumanChoice(){
-    return (prompt("Enter a choice 'rock','paper','scissors'")).toLowerCase()
+function getHumanChoice() {
+    const cards = document.querySelectorAll(".card")
+    for (let card of cards) {
+        if (card.dataset.selected === "true") {
+            return card.id
+        }
+    }
+}
+
+function updateScores() {
+    
+    const humanScoreContainer = document.querySelector(".playerScore")
+    const computerScoreContainer = document.querySelector(".ComputerScore")
+    
+    humanScoreContainer.innerHTML = humanScore
+    computerScoreContainer.innerHTML = computerScore
+}
+
+function updateRound() {
+    const roundContainer = document.querySelector("#round-count")
+    roundContainer.innerHTML = round
 }
 
 
-function playRound(){
+
+function playRound() {
     let humanChoice = getHumanChoice()
+    if (humanChoice == undefined) {
+        updateMessage("Please Choose Between one")
+        return undefined
+    }
     let computerChoice = getComputerChoice()
 
-    if (choices.includes(humanChoice)){
-        if (humanChoice == computerChoice){
-            alert("Draw")
-            return undefined
+    if (choices.includes(humanChoice)) {
+        if (humanChoice == computerChoice) {
+            updateMessage("Draw")
+            return 0
         }
-        else if (humanChoice == "rock" && computerChoice == "paper" || humanChoice == "paper" && computerChoice == "scissors" || humanChoice == "scissors" && computerChoice == "rock"){
-            alert(`Computer won this round as computer choosed ${computerChoice}`)
+        else if (humanChoice == "Rock" && computerChoice == "Paper" || humanChoice == "Paper" && computerChoice == "Scissors" || humanChoice == "Scissors" && computerChoice == "Rock") {
+            updateMessage("Computer Won")
             return -1
         }
-        alert(`You Won This Round as computer choosed ${computerChoice}`)
+        updateMessage("You Won")
         return 1
     }
+    updateMessage("SomeThing Went Wrong")
+    return undefined
 }
 
 
-function playGame(){
-    let humanScore = 0
-    let computerScore = 0
 
-    for (let i = 0; i<5; i++){
-        let result = playRound()
-        if (result != undefined){
-            result == 1 ? humanScore++ : computerScore++
-        }
-    }
 
-    alert(`Score : ${humanScore},${computerScore}`)
-    if (humanScore > computerScore){
-        alert("You Won")
-    }
-    else if(computerScore > humanScore){
-        alert("Computer Won")
-    }
-    else{
-        alert("It Was a Tie....")
-    }
 
-    alert("Reload to restart")
-}
-
-// playGame()
-
-document.querySelector(".audio-tag-container").addEventListener("click",(e)=>{
+document.querySelector(".audio-tag-container").addEventListener("click", (e) => {
     const soundButton = e.target
     const soundButtonState = soundButton.dataset.state;
 
     const audioElement = document.querySelector("#bgMusic")
 
-    if (soundButtonState == "mute"){
+    if (soundButtonState == "mute") {
         soundButton.dataset.state = "sound"
         soundButton.classList.add("sound")
-        audioElement.play()
+        if (audioElement) {
+            audioElement.play()
+        }
     }
-    else{
+    else {
         soundButton.dataset.state = "mute"
         soundButton.classList.remove("sound")
-        audioElement.pause()
+        if (audioElement) {
+            audioElement.pause()
+        }
     }
 })
+
+document.querySelector("#play").addEventListener("click", () => {
+    const mainInterface = document.querySelector(".mainInterface")
+    const startScreen = document.querySelector(".startInterface")
+
+    const displayNone = "displayNone"
+
+    if (!startScreen.classList.contains(displayNone)) {
+        startScreen.classList.add(displayNone)
+    }
+    mainInterface.classList.remove(displayNone)
+})
+
+
+function changeSelectedCardColor(e) {
+    const clickedCard = e.target
+    const cards = document.querySelectorAll(".card")
+
+    cards.forEach((card) => {
+        if (card == clickedCard) {
+            card.style["backgroundColor"] = "#e82066"
+            card.dataset.selected = "true"
+        }
+        else {
+            card.style["backgroundColor"] = "transparent"
+            card.dataset.selected = "false"
+        }
+    })
+}
+
+function updateMessage(message) {
+    const messageContainer = document.querySelector(".message")
+    messageContainer.textContent = message
+}
+
+function gameManager() {
+    const reuslt = playRound()
+    if (reuslt === 1) {
+        humanScore++
+    }
+    else if (reuslt === -1) {
+        computerScore++
+    }
+    updateScores()
+    if (round >= 5) {
+        if (humanScore > computerScore) {
+            updateMessage(`You Won By ${humanScore - computerScore} points`)
+        }
+        else if (humanScore < computerScore) {
+            updateMessage(`Computer Won By ${computerScore - humanScore}`)
+        }
+        else {
+            updateMessage("it was a Draw")
+        }
+        giveResetOption()
+    }
+    else {
+        round++
+        updateRound()
+    }
+}
+
+
+
+function giveResetOption() {
+    const battleButton = document.querySelector("#battle")
+    battleButton.onclick = reset
+    battleButton.innerText = "Reset"
+}
+
+function reset() {
+    humanScore = 0
+    computerScore = 0
+    round = 1
+    updateScores()
+    updateRound()
+    updateMessage("WhoEver Scores Five Points First Wines")
+    const battleButton = document.querySelector("#battle")
+    battleButton.innerText = "Battle"
+    battleButton.onclick = gameManager
+}

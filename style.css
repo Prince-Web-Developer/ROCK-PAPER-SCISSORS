@@ -12,6 +12,7 @@ body{
     flex-direction: column;
     align-items: center;
     gap: 50px;
+    overflow-x: hidden;
 }
 
 .startInterface{
@@ -21,7 +22,7 @@ body{
     align-items: center;
 }
 
-#play{
+.btn{
     all: unset;
     cursor: pointer;
     position: relative;
@@ -36,7 +37,7 @@ body{
 }
 
 
-#play::after{
+.btn::after{
     content: "";
     height: 200%;
     width: 40px;
@@ -47,7 +48,7 @@ body{
     top: 15px;
 }
 
-#play:hover::after{
+.btn:hover::after{
     transform: translateX(90px) rotate(-30deg) translateY(-70px);
 }
 
@@ -94,3 +95,92 @@ img{
 
 
 
+
+.mainInterface{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+
+.round-info{
+    font-weight: 900;
+    font-size: 36px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.score-board{
+    font-size: 28px;
+    padding: 0px 20px;
+    text-align: center;
+    margin-bottom: 80px;
+    flex-direction: column;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 2px dotted black;
+}
+
+.scores{
+    display: flex;
+    justify-content: space-evenly;
+    
+}
+
+.cards{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.card{
+    width: 250px;
+    padding: 80px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    border: 2px solid white;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px;
+    background-size: contain;
+    cursor: pointer;
+}
+
+.card:hover{
+    background-color: #e82066;
+}
+
+.card img{
+    position: absolute;
+    height: 110%;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+.card p{
+    font-size: 72px;
+}
+
+.card h3{
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.battle-button{
+    display: flex;
+    justify-content: center;
+    margin: 50px 0px;
+}
+
+
+
+.displayNone{
+    display: none;
+}

@@ -20,7 +20,7 @@
     <div class="startInterface">
         <img src="image/Rock paper scissors in retro style.png"
             alt="a image containg text. rock paper & scissors in retro style" width="300px">
-        <a id="play">Play</a>
+        <a id="play" class="btn">Play</a>
         <div class="audio">
             <audio loop id="bgMusic">
                 <source src="music/Acoustic_Folk Instrumental.mp3" type="audio/mpeg">
@@ -29,8 +29,38 @@
         </div>
     </div>
 
-    <div class="mainInterface">
+    <div class="mainInterface displayNone">
+        <div class="score-board round-info">
+            <p class="message">WhoEver Scores Five Points First Wines</p>
+            <div class="scores">
+                <div class="playerScoreContainer">👱<p class="playerScore">0</p>
+                </div>
+                <div class="ComputerScoreContainer">🤖<p class="ComputerScore">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="round-info"><pre class="scores">Round <p id="round-count">1</p></pre></div>
+        <div class="cards" onclick="changeSelectedCardColor(event)">
+            <div class="card" id="Rock">
+                <img src="image/rock-paper-scissors-pattern-vector-4521145-removebg-preview.png" alt="">
+                <p>&#x1F5FF;</p>
+                <h3>Rock</h3>
+            </div>
+            <div class="card" id="Paper">
+                <img src="image/rock-paper-scissors-pattern-vector-4521145-removebg-preview.png" alt="">
+                <p>📄</p>
+                <h3>Paper</h3>
+            </div>
+            <div class="card" id="Scissors">
+                <img src="image/rock-paper-scissors-pattern-vector-4521145-removebg-preview.png" alt="">
+                <p>✂️</p>
+                <h3>Scissors</h3>
+            </div>
+        </div>
 
+        <div class="battle-button">
+            <button class="btn" onclick="gameManager()" id="battle">Battle</button>
+        </div>
     </div>
 
 </body>
