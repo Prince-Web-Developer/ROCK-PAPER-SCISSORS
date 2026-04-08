@@ -130,22 +130,19 @@ function gameManager() {
         computerScore++
     }
     updateScores()
-    if (round >= 5) {
-        if (humanScore > computerScore) {
-            updateMessage(`You Won By ${humanScore - computerScore} points`)
-        }
-        else if (humanScore < computerScore) {
-            updateMessage(`Computer Won By ${computerScore - humanScore}`)
-        }
-        else {
-            updateMessage("it was a Draw")
-        }
+    if (humanScore >= 5) {
+        updateMessage(`You Won The Game`)
         giveResetOption()
     }
-    else {
+    else if (computerScore >= 5) {
+        updateMessage(`Computer Won The Game`)
+        giveResetOption()
+    }
+    else{
         round++
         updateRound()
     }
+    
 }
 
 
